@@ -1,0 +1,31 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#14532D">
+  <link rel="icon" href="{{ASSET_ROOT}}/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ASSET_ROOT}}/assets/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="{{ASSET_ROOT}}/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="{{ASSET_ROOT}}/site.webmanifest">
+  <script>
+    (function () {
+      try {
+        var s = location.search || "";
+        var m = s.match(/(?:^|[?&])lang=(ne|en)(?:&|$)/);
+        if (!m) return;
+        var want = m[1];
+        var p = location.pathname || "/";
+        var isNe = p === "/ne" || p.indexOf("/ne/") === 0;
+        var clean = s.replace(/([?&])lang=(?:ne|en)(&|$)/, function (_, p1, p2) {
+          return p2 ? p1 : "";
+        });
+        if (want === "ne" && !isNe) {
+          location.replace((p === "/" ? "/ne/" : "/ne" + p) + clean + (location.hash || ""));
+        } else if (want === "en" && isNe) {
+          location.replace((p.replace(/^\/ne(?=\/|$)/, "") || "/") + clean + (location.hash || ""));
+        } else if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", p + clean + (location.hash || ""));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ASSET_ROOT}}/assets/css/styles.css">

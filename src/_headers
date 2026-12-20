@@ -1,0 +1,119 @@
+# SAJILO Official Cloudflare Pages HTTP Headers
+
+# 1. Global security headers across all responses
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 2. Prevent Cloudflare Pages preview subdomains from competing with sajilobazar.com.np
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# 3. Canonical English HTML routes (scoped explicitly so Content-Language never merges onto /ne/*)
+/
+  Content-Language: en
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sajilobazar/
+  Content-Language: en
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sajilobiovet/
+  Content-Language: en
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/biratbiotech/
+  Content-Language: en
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact/
+  Content-Language: en
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 4. Canonical Nepali HTML routes (/ne/* — scoped explicitly so X-Robots-Tag never merges onto /ne/404.html)
+/ne/
+  Content-Language: ne
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ne/sajilobazar/
+  Content-Language: ne
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ne/sajilobiovet/
+  Content-Language: ne
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ne/biratbiotech/
+  Content-Language: ne
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ne/contact/
+  Content-Language: ne
+  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 5. Non-SERP utility & machine-readable endpoints
+/404.html
+  Content-Language: en
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ne/404.html
+  Content-Language: ne
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# 6. Cache-busted CSS & JS (?v=<sha256[:8]>) + static brand/product media
+/assets/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/brand/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/sajilo-bazar/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/sajilo-biovet/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/birat-biotech/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

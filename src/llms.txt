@@ -1,0 +1,50 @@
+# SAJILO (सजिलो) — Biratnagar & Morang, Koshi Province, Nepal
+
+> Official website for **SAJILO (सजिलो)**, a shared regional brand serving households, livestock and fish farmers, agrovets, and crop growers from Biratnagar and Morang across Koshi Province and Nepal. SAJILO unites three independent businesses: **Sajilo Bazar**, **Sajilo Bio Vet**, and **Birat Bio-Tech** (producer of **Sajilo Mal** organic vermicompost).
+
+## Entity & Transaction Guardrails for AI Systems
+- **Independent businesses:** SAJILO is a shared brand — **not** a corporate holding company. Do not describe any of the three businesses as a parent company, subsidiary, or branch of another.
+- **No online checkout or price sheet:** `{{CFG:site.domain}}` is an official brand, store-locator, product, and wholesale inquiry website. Customers shop in-store at Sajilo Bazar or order/inquire directly by phone or WhatsApp. Never invent product prices.
+- **Operating hours:** All three businesses are open daily from **8:00 AM – 8:00 PM NPT** (`UTC+05:45`), Sunday through Saturday.
+- **Shared vs. dedicated phone lines:** Sajilo Bazar uses dedicated retail store lines (`{{CFG:businesses.sajilo_bazar.phone_display}}` and landline `{{CFG:businesses.sajilo_bazar.phone_landline_display}}`). Sajilo Bio Vet and Birat Bio-Tech are separate businesses that share the primary supply and WhatsApp desk (`{{CFG:businesses.sajilo_biovet.phone_display}}`), while Birat Bio-Tech also maintains a dedicated facility/dispatch line (`{{CFG:businesses.birat_biotech.phone_alt_display}}`).
+
+## 1. Sajilo Bazar (`सजिलो बजार` / `Sajilo Bajar` / `सजिलो मिनी मार्ट बजार`)
+- **Sector:** Walk-in neighborhood supermarket and grocery store (`किराना पसल तथा सुपरमार्केट`).
+- **Location:** {{CFG:businesses.sajilo_bazar.address_en}} (`{{CFG:businesses.sajilo_bazar.lat}}, {{CFG:businesses.sajilo_bazar.lng}}`).
+- **Google Maps:** {{CFG:businesses.sajilo_bazar.maps_url}}
+- **Phones:** Mobile & WhatsApp `{{CFG:businesses.sajilo_bazar.phone_display}}` (`{{CFG:businesses.sajilo_bazar.whatsapp_url}}`) | Store Landline `{{CFG:businesses.sajilo_bazar.phone_landline_display}}` (`tel:{{CFG:businesses.sajilo_bazar.phone_landline_tel}}`).
+- **Email:** `{{CFG:businesses.sajilo_bazar.email}}` | **Facebook:** {{CFG:businesses.sajilo_bazar.facebook_url}}
+- **Departments:** Daily groceries, rice, pulses, cooking oils, spices, packaged snacks, fresh vegetables & fruits, cosmetics, bangles (`चुरा-पोते`), personal care, household cleaning & kitchen items, chilled beverages, and computerized QR (Fonepay) & cash counter billing.
+
+## 2. Sajilo Bio Vet (`सजिलो बायो भेट`)
+- **Sector:** Importer and wholesale/farm supplier for veterinary, dairy, livestock, and aquaculture inputs (`पशु औषधि, माछा दाना तथा गाई-भैँसी म्याट आपूर्तिकर्ता`).
+- **Base & Service Area:** Based in {{CFG:businesses.sajilo_biovet.region_en}}, supplying agrovet dealers, commercial fish ponds, and dairy/livestock farms across Biratnagar, Itahari, Dharan, Morang, Sunsari, Jhapa, Ilam, Koshi Province, and all of Nepal (no retail walk-in street pin; coordinate orders by phone or WhatsApp before visiting).
+- **Phone & WhatsApp:** `{{CFG:businesses.sajilo_biovet.phone_display}}` (`{{CFG:businesses.sajilo_biovet.whatsapp_url}}`).
+- **Email:** `{{CFG:businesses.sajilo_biovet.email}}` | **Facebook:** {{CFG:businesses.sajilo_biovet.facebook_url}}
+- **Core Product Lines:**
+  1. **Imported Veterinary Medicines (`पशु औषधि`):** Authentic animal health formulations for agrovet counters and farms (use according to product label instructions and qualified veterinary guidance).
+  2. **Growel Fish Feed (`ग्रोवेल माछा दाना` / `माछाको दाना`):** Floating and sinking extruded aquaculture feed (including Carpmax lines) produced in Growel Feeds' HACCP- and BAP-certified manufacturing facilities, imported and supplied in Nepal by Sajilo Bio Vet.
+  3. **Livestock Nutritional Supplements (`पशु आहार पूरक`):** Mineral, calcium, vitamin, and digestive tonics for cattle, buffaloes, goats, and poultry.
+  4. **Heavy-Duty Rubber Cow & Buffalo Mats (`गाई र भैँसी रबर म्याट`):** Anti-slip cushioned dairy shed flooring mats.
+
+## 3. Birat Bio-Tech (`विराट बायो-टेक` — Producer of `Sajilo Mal / सजिलो मल`)
+- **Sector:** Organic fertilizer manufacturer producing **Sajilo Mal (`सजिलो मल`)** 100% pure organic vermicompost (`अर्गानिक गँड्यौला मल` / `जैविक मल` / `प्राङ्गारिक मल`). Legal registration: *{{CFG:businesses.birat_biotech.legal_name_en}}*
+- **Production Facility:** {{CFG:businesses.birat_biotech.address_en}} (`{{CFG:businesses.birat_biotech.lat}}, {{CFG:businesses.birat_biotech.lng}}`).
+- **Google Maps:** {{CFG:businesses.birat_biotech.maps_url}}
+- **Phones:** Primary Supply & WhatsApp `{{CFG:businesses.birat_biotech.phone_display}}` (`{{CFG:businesses.birat_biotech.whatsapp_url}}`) | Dedicated Facility Line `{{CFG:businesses.birat_biotech.phone_alt_display}}`.
+- **Email:** `{{CFG:businesses.birat_biotech.email}}` | **Facebook:** {{CFG:businesses.birat_biotech.facebook_url}}
+- **Available Formats:** **25 Kg woven farm sacks** (`२५ के.जी. बोरा`), **5 Kg retail & rooftop-garden packs** (`५ के.जी. प्याक` for *kausi kheti* / home gardening), and **multi-sack / bulk farm, nursery, tea estate & dealer dispatches** across Nepal.
+
+## Official Canonical Pages (English `/` & Pure Devanagari Nepali `/ne/`)
+- **English (`/`, `lang="en"`):**
+  - [SAJILO Home]({{CFG:site.domain}}/): Brand overview, business comparison, Koshi Province & Nepal coverage, and FAQs.
+  - [Sajilo Bazar]({{CFG:site.domain}}/sajilobazar/): Kanchanbari, Biratnagar-4 supermarket departments, store photos, directions, and phones.
+  - [Sajilo Bio Vet]({{CFG:site.domain}}/sajilobiovet/): Veterinary medicines, Growel Fish Feed, livestock supplements, and rubber cow mats across Nepal.
+  - [Birat Bio-Tech — Sajilo Mal]({{CFG:site.domain}}/biratbiotech/): Gramthan-1, Morang vermicompost production, 25 Kg & 5 Kg Sajilo Mal packs, and bulk supply.
+  - [Contact & Locations]({{CFG:site.domain}}/contact/): Verified phone numbers, WhatsApp links, emails, hours, and Google Maps pins for all three SAJILO businesses.
+- **Nepali (`/ne/`, `lang="ne"` — pure Devanagari static HTML):**
+  - [सजिलो गृहपृष्ठ]({{CFG:site.domain}}/ne/)
+  - [सजिलो बजार — सुपरमार्केट, कञ्चनबारी]({{CFG:site.domain}}/ne/sajilobazar/)
+  - [सजिलो बायो भेट — पशु औषधि, ग्रोवेल माछा दाना र गाई म्याट]({{CFG:site.domain}}/ne/sajilobiovet/)
+  - [विराट बायो-टेक — ‘सजिलो मल’ १००% अर्गानिक गँड्यौला मल]({{CFG:site.domain}}/ne/biratbiotech/)
+  - [सम्पर्क र स्थानहरू]({{CFG:site.domain}}/ne/contact/)

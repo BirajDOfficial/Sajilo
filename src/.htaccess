@@ -1,0 +1,4 @@
+# Portable Apache / cPanel fallback (ignored harmlessly on Cloudflare Pages, which serves /404.html natively)
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp

@@ -1,0 +1,85 @@
+  <a class="skip-link" href="#main-content">
+    <span data-i18n="en">Skip to main content</span>
+    <span data-i18n="ne" lang="ne">मुख्य सामग्रीमा जानुहोस्</span>
+  </a>
+
+  <!-- Top Group Info Strip -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-item">
+        <span class="utility-dot" aria-hidden="true"></span>
+        <span data-i18n="en">{{CFG:site.city_en}}</span>
+        <span data-i18n="ne" lang="ne">{{CFG:site.city_ne}}</span>
+      </p>
+      <p class="utility-item">
+        <span data-i18n="en">Open Daily: 8:00 AM – 8:00 PM</span>
+        <span data-i18n="ne" lang="ne">दैनिक खुला: बिहान ८:०० – बेलुका ८:००</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Shared SAJILO Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top-row">
+        <a class="brand-link" href="{{ROOT}}/" aria-label="SAJILO Home">
+          <picture class="brand-logo-wrap">
+            <source srcset="{{ROOT}}/assets/brand/sajilo-logo-112.webp 112w, {{ROOT}}/assets/brand/sajilo-logo-256.webp 256w" sizes="56px" type="image/webp">
+            <img class="brand-logo" src="{{ROOT}}/assets/brand/sajilo-logo.png" width="56" height="56" decoding="async" alt="SAJILO Official Logo">
+          </picture>
+          <span class="brand-text">
+            <strong class="brand-title">
+              <span data-i18n="en">{{CFG:site.brand_en}}</span>
+              <span data-i18n="ne" lang="ne">{{CFG:site.brand_ne}} ({{CFG:site.brand_en}})</span>
+            </strong>
+            <span class="brand-tagline">
+              <span data-i18n="en">Supermarket · Vet &amp; Livestock · Organic Agriculture</span>
+              <span data-i18n="ne" lang="ne">सुपरमार्केट · पशु औषधि तथा पोषण · अर्गानिक कृषि</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Instant Prerendered Language Switcher (Crawlable <a hreflang>, Touch, Keyboard & TV Remote Friendly) -->
+        <div class="lang-switch" role="group" aria-label="Language Switcher / भाषा छनोट">
+          <a class="lang-btn {{LANG_EN_CLASS}}" href="{{LANG_SWITCH_EN_HREF}}" hreflang="en" lang="en" data-set-lang="en" {{LANG_EN_ARIA}}>English</a>
+          <a class="lang-btn {{LANG_NE_CLASS}}" href="{{LANG_SWITCH_NE_HREF}}" hreflang="ne" lang="ne" data-set-lang="ne" {{LANG_NE_ARIA}}>नेपाली</a>
+        </div>
+      </div>
+
+      <!-- Universal Navigation (Works on 320px Phones, Desktops & Smart TVs | Even With JS Off!) -->
+      <nav class="site-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link {{NAV_HOME_CLASS}}" href="{{ROOT}}/" {{NAV_HOME_ARIA}}>
+              <span data-i18n="en">Home</span>
+              <span data-i18n="ne" lang="ne">गृहपृष्ठ</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {{NAV_BAZAR_CLASS}}" href="{{ROOT}}/sajilobazar/" {{NAV_BAZAR_ARIA}}>
+              <span data-i18n="en">Sajilo Bazar</span>
+              <span data-i18n="ne" lang="ne">सजिलो बजार</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {{NAV_BIOVET_CLASS}}" href="{{ROOT}}/sajilobiovet/" {{NAV_BIOVET_ARIA}}>
+              <span data-i18n="en">Sajilo Bio Vet</span>
+              <span data-i18n="ne" lang="ne">सजिलो बायो भेट</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {{NAV_BIOTECH_CLASS}}" href="{{ROOT}}/biratbiotech/" {{NAV_BIOTECH_ARIA}}>
+              <span data-i18n="en">Birat Bio-Tech</span>
+              <span data-i18n="ne" lang="ne">विराट बायो-टेक</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {{NAV_CONTACT_CLASS}}" href="{{ROOT}}/contact/" {{NAV_CONTACT_ARIA}}>
+              <span data-i18n="en">Contact</span>
+              <span data-i18n="ne" lang="ne">सम्पर्क</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>

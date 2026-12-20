@@ -1,0 +1,12 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local workspace metadata
+.drive-folders.json

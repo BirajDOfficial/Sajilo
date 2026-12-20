@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- 1. Home (EN & NE) -->
+  <url>
+    <loc>{{CFG:site.domain}}/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/brand/og-banner.jpg</image:loc>
+      <image:title>SAJILO (सजिलो) | Sajilo Bazar, Sajilo Bio Vet &amp; Birat Bio-Tech in Biratnagar &amp; Morang, Nepal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/brand/sajilo-logo.png</image:loc>
+      <image:title>SAJILO Official Emblem</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{CFG:site.domain}}/ne/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/brand/og-banner.jpg</image:loc>
+      <image:title>सजिलो (SAJILO) | सजिलो बजार, सजिलो बायो भेट र विराट बायो-टेक | विराटनगर र मोरङ, नेपाल</image:title>
+    </image:image>
+  </url>
+
+  <!-- 2. Sajilo Bazar (EN & NE) -->
+  <url>
+    <loc>{{CFG:site.domain}}/sajilobazar/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/sajilobazar/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/sajilobazar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/sajilobazar/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/storefront.jpg</image:loc>
+      <image:title>Sajilo Bazar (Sajilo Mini Mart Bazar) Storefront | Kanchanbari, Biratnagar-4, Morang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/grocery-aisles.jpg</image:loc>
+      <image:title>Sajilo Bazar Grocery &amp; Skincare Aisles | Kanchanbari, Biratnagar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/service-counter.jpg</image:loc>
+      <image:title>Sajilo Bazar Billing &amp; QR Payment Counter | Kanchanbari, Biratnagar-4</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/cosmetics-care.jpg</image:loc>
+      <image:title>Sajilo Bazar Bangles, Pote &amp; Beauty Shelves</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/personal-care-aisle.jpg</image:loc>
+      <image:title>Sajilo Bazar Cosmetics &amp; Traditional Accessories Shelves</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/beverages-display.jpg</image:loc>
+      <image:title>Sajilo Bazar Chilled Beverages &amp; In-Store Refreshments Display | Kanchanbari, Biratnagar-4, Morang</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{CFG:site.domain}}/ne/sajilobazar/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/sajilobazar/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/sajilobazar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/sajilobazar/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-bazar/storefront.jpg</image:loc>
+      <image:title>सजिलो बजार (सजिलो मिनी मार्ट बजार) | कञ्चनबारी, विराटनगर-४, मोरङ</image:title>
+    </image:image>
+  </url>
+
+  <!-- 3. Sajilo Bio Vet (EN & NE) -->
+  <url>
+    <loc>{{CFG:site.domain}}/sajilobiovet/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/sajilobiovet/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/sajilobiovet/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/sajilobiovet/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-biovet/og-sajilo-biovet.jpg</image:loc>
+      <image:title>Sajilo Bio Vet | Importer &amp; Supplier of Veterinary Medicines, Growel Fish Feed &amp; Cow Mats in Biratnagar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-biovet/dairy-livestock-care.jpg</image:loc>
+      <image:title>Sajilo Bio Vet Imported Veterinary Medicines, Feed Supplements &amp; Dairy Livestock Care | Biratnagar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-biovet/growel-fish-feed.jpg</image:loc>
+      <image:title>Growel Fish Feed (Floating &amp; Sinking Aquaculture Feed) | Imported &amp; Supplied by Sajilo Bio Vet</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{CFG:site.domain}}/ne/sajilobiovet/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/sajilobiovet/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/sajilobiovet/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/sajilobiovet/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/sajilo-biovet/og-sajilo-biovet.jpg</image:loc>
+      <image:title>सजिलो बायो भेट | पशु औषधि, ग्रोवेल माछा दाना र गाई म्याट आयातकर्ता तथा आपूर्तिकर्ता, विराटनगर</image:title>
+    </image:image>
+  </url>
+
+  <!-- 4. Birat Bio-Tech (EN & NE) -->
+  <url>
+    <loc>{{CFG:site.domain}}/biratbiotech/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/biratbiotech/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/biratbiotech/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/biratbiotech/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/og-birat-biotech.jpg</image:loc>
+      <image:title>Birat Bio-Tech | Sajilo Mal (सजिलो मल) 25 Kg &amp; 5 Kg 100% Organic Vermicompost in Morang, Nepal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/sajilo-mal-25kg-pack.jpg</image:loc>
+      <image:title>Sajilo Mal (सजिलो मल) 100% Organic Vermicompost Packaging | Birat Bio-Tech, Gramthan-1, Morang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/vermicompost-beds.jpg</image:loc>
+      <image:title>Birat Bio-Tech Covered Organic Vermicompost Production Beds | Gramthan-1, Morang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/vermicompost-processing.jpg</image:loc>
+      <image:title>Birat Bio-Tech Harvested Vermicompost &amp; Bagging Floor</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/sajilo-mal-stock-rows.jpg</image:loc>
+      <image:title>Finished Sajilo Mal Vermicompost Sacks Ready for Supply Across Nepal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/truck-dispatch.jpg</image:loc>
+      <image:title>Birat Bio-Tech Bulk Sajilo Mal Loading &amp; Nationwide Dealer Dispatch</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{CFG:site.domain}}/ne/biratbiotech/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/biratbiotech/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/biratbiotech/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/biratbiotech/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/birat-biotech/og-birat-biotech.jpg</image:loc>
+      <image:title>विराट बायो-टेक | ‘सजिलो मल’ २५ के.जी. र ५ के.जी. १००% अर्गानिक गँड्यौला मल | ग्रामथान-१, मोरङ, नेपाल</image:title>
+    </image:image>
+  </url>
+
+  <!-- 5. Contact & Locations (EN & NE) -->
+  <url>
+    <loc>{{CFG:site.domain}}/contact/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/contact/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/contact/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/brand/og-banner.jpg</image:loc>
+      <image:title>SAJILO Contact &amp; Locations Directory | Biratnagar &amp; Morang, Koshi Province, Nepal</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{CFG:site.domain}}/ne/contact/</loc>
+    <lastmod>{{BUILD_DATE}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{CFG:site.domain}}/contact/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="{{CFG:site.domain}}/ne/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{CFG:site.domain}}/contact/" />
+    <image:image>
+      <image:loc>{{CFG:site.domain}}/assets/brand/og-banner.jpg</image:loc>
+      <image:title>सजिलो सम्पर्क र स्थानहरू | विराटनगर र मोरङ, कोशी प्रदेश, नेपाल</image:title>
+    </image:image>
+  </url>
+</urlset>

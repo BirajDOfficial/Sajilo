@@ -1,0 +1,102 @@
+{
+  "site": {
+    "brand_en": "SAJILO",
+    "brand_ne": "सजिलो",
+    "domain": "https://sajilobazar.com.np",
+    "city_en": "Biratnagar, Koshi Province, Nepal",
+    "city_ne": "विराटनगर, कोशी प्रदेश, नेपाल",
+    "hours_en": "8:00 AM – 8:00 PM (Open Daily)",
+    "hours_ne": "बिहान ८:०० बजेदेखि बेलुका ८:०० बजेसम्म (दैनिक खुला)",
+    "hours_short_en": "8:00 AM – 8:00 PM Daily",
+    "hours_short_ne": "दैनिक बिहान ८:०० – बेलुका ८:००",
+    "opens": "08:00",
+    "closes": "20:00",
+    "timezone": "Asia/Kathmandu",
+    "colors": {
+      "leaf_green": "#3BB34B",
+      "deep_forest": "#1B6B29",
+      "dark_pine": "#14532D",
+      "sunrise_amber": "#F2931D",
+      "canvas": "#F8FAF7",
+      "surface": "#FFFFFF",
+      "ink": "#162419"
+    }
+  },
+  "businesses": {
+    "sajilo_bazar": {
+      "name_en": "Sajilo Bazar",
+      "name_ne": "सजिलो बजार",
+      "signboard_ne": "सजिलो मिनी मार्ट बजार",
+      "alt_spelling_en": "Sajilo Bajar",
+      "slug": "sajilobazar",
+      "phone_display": "+977 9767382210",
+      "phone_ne": "+९७७ ९७६७३८२२१०",
+      "phone_tel": "+9779767382210",
+      "phone_schema": "+977-9767382210",
+      "phone_landline_display": "021-465683",
+      "phone_landline_ne": "०२१-४६५६८३",
+      "phone_landline_tel": "+97721465683",
+      "phone_landline_schema": "+977-21-465683",
+      "whatsapp_url": "https://wa.me/9779767382210",
+      "email": "sajilobajar@gmail.com",
+      "address_en": "Kanchanbari, Biratnagar-4, Morang, Koshi Province, Nepal",
+      "address_ne": "कञ्चनबारी, विराटनगर-४, मोरङ, कोशी प्रदेश, नेपाल",
+      "postal_code": "56613",
+      "lat": 26.4872666,
+      "lng": 87.2774805,
+      "maps_url": "https://maps.app.goo.gl/tUniiWZaP759Yu2p9",
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.4872666,87.2774805",
+      "facebook_url": "https://www.facebook.com/SajiloBazarBrt",
+      "facebook_urls": [
+        "https://www.facebook.com/SajiloBazarBrt"
+      ]
+    },
+    "sajilo_biovet": {
+      "name_en": "Sajilo Bio Vet",
+      "name_ne": "सजिलो बायो भेट",
+      "slug": "sajilobiovet",
+      "phone_display": "+977 9852025727",
+      "phone_ne": "+९७७ ९८५२०२५७२७",
+      "phone_tel": "+9779852025727",
+      "phone_schema": "+977-9852025727",
+      "whatsapp_url": "https://wa.me/9779852025727",
+      "email": "sajilobiovet@gmail.com",
+      "region_en": "Biratnagar, Koshi Province, Nepal",
+      "region_ne": "विराटनगर, कोशी प्रदेश, नेपाल",
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=Biratnagar,+Morang,+Koshi+Province,+Nepal",
+      "facebook_url": "https://www.facebook.com/Sajilobiovet",
+      "facebook_urls": [
+        "https://www.facebook.com/Sajilobiovet",
+        "https://www.facebook.com/sajilo.biovet.1"
+      ]
+    },
+    "birat_biotech": {
+      "name_en": "Birat Bio-Tech",
+      "name_ne": "विराट बायो-टेक",
+      "legal_name_en": "Birat Bio-Tech Industries Pvt. Ltd.",
+      "product_brand_en": "Sajilo Mal (Organic Vermicompost)",
+      "product_brand_ne": "सजिलो मल (अर्गानिक गँड्यौला मल)",
+      "slug": "biratbiotech",
+      "phone_display": "+977 9852025727",
+      "phone_ne": "+९७७ ९८५२०२५७२७",
+      "phone_tel": "+9779852025727",
+      "phone_schema": "+977-9852025727",
+      "phone_alt_display": "+977 9810498866",
+      "phone_alt_ne": "+९७७ ९८१०४९८८६६",
+      "phone_alt_tel": "+9779810498866",
+      "phone_alt_schema": "+977-9810498866",
+      "whatsapp_url": "https://wa.me/9779852025727",
+      "email": "biratbiotech@gmail.com",
+      "address_en": "Gramthan-1, Morang, Koshi Province, Nepal",
+      "address_ne": "ग्रामथान-१, मोरङ, कोशी प्रदेश, नेपाल",
+      "lat": 26.5227208,
+      "lng": 87.3038423,
+      "maps_url": "https://www.google.com/maps/search/?api=1&query=26.5227208,87.3038423",
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=26.5227208,87.3038423",
+      "facebook_url": "https://www.facebook.com/birat.biotech",
+      "facebook_urls": [
+        "https://www.facebook.com/birat.biotech"
+      ]
+    }
+  }
+}

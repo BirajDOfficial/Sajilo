@@ -1,0 +1,62 @@
+# SAJILO Official Cloudflare Pages Redirects (301 Permanent)
+
+# Old hyphenated page URLs -> new hyphen-free canonical URLs
+/sajilo-bazar /sajilobazar/ 301
+/sajilo-bazar/ /sajilobazar/ 301
+/sajilo-biovet /sajilobiovet/ 301
+/sajilo-biovet/ /sajilobiovet/ 301
+/birat-biotech /biratbiotech/ 301
+/birat-biotech/ /biratbiotech/ 301
+
+# Short-path aliases (both without and with trailing slash)
+/bazar /sajilobazar/ 301
+/bazar/ /sajilobazar/ 301
+/sajilo-bajar /sajilobazar/ 301
+/sajilo-bajar/ /sajilobazar/ 301
+
+/biovet /sajilobiovet/ 301
+/biovet/ /sajilobiovet/ 301
+
+/biotech /biratbiotech/ 301
+/biotech/ /biratbiotech/ 301
+/sajilo-mal /biratbiotech/ 301
+/sajilo-mal/ /biratbiotech/ 301
+/sajilomal /biratbiotech/ 301
+/sajilomal/ /biratbiotech/ 301
+/vermicompost /biratbiotech/ 301
+/vermicompost/ /biratbiotech/ 301
+
+# Nepali (/ne/) old hyphenated URLs -> new canonical URLs
+/ne/sajilo-bazar /ne/sajilobazar/ 301
+/ne/sajilo-bazar/ /ne/sajilobazar/ 301
+/ne/sajilo-biovet /ne/sajilobiovet/ 301
+/ne/sajilo-biovet/ /ne/sajilobiovet/ 301
+/ne/birat-biotech /ne/biratbiotech/ 301
+/ne/birat-biotech/ /ne/biratbiotech/ 301
+
+# Nepali (/ne/) short-path aliases
+/ne/bazar /ne/sajilobazar/ 301
+/ne/bazar/ /ne/sajilobazar/ 301
+/ne/sajilo-bajar /ne/sajilobazar/ 301
+/ne/sajilo-bajar/ /ne/sajilobazar/ 301
+/ne/biovet /ne/sajilobiovet/ 301
+/ne/biovet/ /ne/sajilobiovet/ 301
+/ne/biotech /ne/biratbiotech/ 301
+/ne/biotech/ /ne/biratbiotech/ 301
+/ne/sajilo-mal /ne/biratbiotech/ 301
+/ne/sajilo-mal/ /ne/biratbiotech/ 301
+/ne/sajilomal /ne/biratbiotech/ 301
+/ne/sajilomal/ /ne/biratbiotech/ 301
+/ne/vermicompost /ne/biratbiotech/ 301
+/ne/vermicompost/ /ne/biratbiotech/ 301
+
+# Legacy pre-rebuild paths previously indexed in Google Search
+/home / 301
+/home/ / 301
+/about / 301
+/about/ / 301
+/about.html / 301
+/offers.html /sajilobazar/ 301
+/gallery.html /sajilobazar/ 301
+/ratings.html /sajilobazar/ 301
+/policies.html /contact/ 301

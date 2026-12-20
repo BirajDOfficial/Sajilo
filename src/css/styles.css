@@ -1,0 +1,3286 @@
+/* ==========================================================================
+   SAJILO Stylesheet (styles.css)
+   Responsive layout & Devanagari typography for sajilobazar.com.np
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --sajilo-green: #3BB34B;
+  --sajilo-forest: #1B6B29;
+  --sajilo-pine: #14532D;
+  --sajilo-pine-deep: #0E3B1F;
+  --sajilo-amber: #F2931D;
+  --sajilo-amber-dark: #B86207;
+  --sajilo-amber-soft: #FFF5E6;
+
+  /* Clean High-Contrast Surfaces & Ink */
+  --bg-canvas: #F8FAF7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFF5F0;
+  --bg-badge-green: #E6F6E8;
+  --border-light: #DCE7DD;
+  --border-strong: #B8CEBB;
+
+  --ink-primary: #162419;
+  --ink-secondary: #3E5242;
+  --ink-muted: #5A6F5E;
+
+  /* Native System & Devanagari Typography Stack (Zero external font network lag on Nepal mobile data) */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", Arial, sans-serif;
+  --container-max: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(20, 83, 45, 0.05);
+  --shadow-elevated: 0 8px 24px rgba(20, 83, 45, 0.09);
+}
+
+/* Reset & Universal Box Model */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F8FAF7;
+  background-color: var(--bg-canvas);
+  color: #162419;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Offset anchor jumps cleanly on mobile & sticky-header desktop */
+[id] {
+  scroll-margin-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* Devanagari / Nepali Typography Safeguards (Zero Matra Clipping & Intact Shirorekha) */
+html[lang="ne"] body {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+/* Inline [lang="ne"] spans inherit their semantic container's line-height
+   while forcing zero letter-spacing so Devanagari shirorekha never splits */
+[lang="ne"] {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ne"] p,
+html[lang="ne"] .lead,
+html[lang="ne"] .prose-short,
+html[lang="ne"] .faq-item p,
+html[lang="ne"] .benefit-check-text,
+html[lang="ne"] .directory-scope,
+p [lang="ne"],
+.benefit-check-text [lang="ne"],
+.directory-scope [lang="ne"] {
+  line-height: 1.78;
+}
+
+html[lang="ne"] h1,
+html[lang="ne"] h2,
+html[lang="ne"] h3,
+html[lang="ne"] h4,
+html[lang="ne"] .brand-title,
+html[lang="ne"] .hero-panel-title,
+html[lang="ne"] .glance-biz-name,
+html[lang="ne"] .map-place-title,
+html[lang="ne"] .quick-dial-title,
+html[lang="ne"] .gallery-caption strong,
+[lang="ne"] h1,
+[lang="ne"] h2,
+[lang="ne"] h3,
+h1 [lang="ne"],
+h2 [lang="ne"],
+h3 [lang="ne"],
+h4 [lang="ne"],
+.brand-title [lang="ne"],
+.hero-panel-title [lang="ne"],
+.glance-biz-name [lang="ne"],
+.map-place-title [lang="ne"],
+.quick-dial-title [lang="ne"],
+.gallery-caption strong [lang="ne"] {
+  line-height: 1.44;
+  letter-spacing: 0;
+}
+
+/* Matra-safe compact line-height for Nepali pills, badges, buttons & nav items */
+html[lang="ne"] .badge,
+html[lang="ne"] .section-eyebrow,
+html[lang="ne"] .btn,
+html[lang="ne"] .nav-link,
+html[lang="ne"] .info-chip,
+html[lang="ne"] .pack-weight-badge,
+html[lang="ne"] .glance-hours-pill,
+html[lang="ne"] .glance-cell-label,
+html[lang="ne"] .contact-detail-label,
+html[lang="ne"] .quick-dial-need,
+html[lang="ne"] .channel-row-label,
+.badge [lang="ne"],
+.section-eyebrow [lang="ne"],
+.btn [lang="ne"],
+.nav-link [lang="ne"],
+.info-chip [lang="ne"],
+.pack-weight-badge [lang="ne"],
+.glance-hours-pill [lang="ne"],
+.glance-cell-label [lang="ne"],
+.contact-detail-label [lang="ne"],
+.quick-dial-need [lang="ne"],
+.channel-row-label [lang="ne"] {
+  line-height: 1.48;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Bilingual Visibility Helpers (Progressive Enhancement Safe) */
+html[data-lang="en"] [data-i18n="ne"] {
+  display: none !important;
+}
+html[data-lang="ne"] [data-i18n="en"] {
+  display: none !important;
+}
+
+/* Universal Responsive Media */
+img, svg, picture {
+  max-width: 100%;
+  display: block;
+}
+img {
+  height: auto;
+}
+
+/* High-Visibility Keyboard & Smart TV Remote Focus Ring */
+a:focus,
+button:focus,
+summary:focus,
+[tabindex]:focus {
+  outline: 3px solid #F2931D;
+  outline-offset: 3px;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+summary:focus:not(:focus-visible) {
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #F2931D;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(242, 147, 29, 0.28);
+}
+
+/* Skip Link for TV Remotes & Screen Readers */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: var(--sajilo-pine);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+/* Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.section-alt {
+  background-color: #EFF5F0;
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Anti-Bulk Readable Typography Scale */
+h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.24;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.28;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.34;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lead {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.prose-short {
+  max-width: 64ch;
+  color: var(--ink-secondary);
+}
+
+.section-head {
+  margin-bottom: 24px;
+}
+.section-head p.prose-short,
+.section-head p:not(.section-eyebrow) {
+  margin-top: 8px;
+}
+
+/* Editorial Section Eyebrow (Clean Studio Kicker Above Headings) */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sajilo-forest);
+  margin-bottom: 8px;
+}
+.section-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  margin-top: 0.66em;
+  border-radius: 2px;
+  background-color: var(--sajilo-green);
+  flex-shrink: 0;
+}
+.section-eyebrow-amber {
+  color: #8A4800;
+}
+.section-eyebrow-amber::before {
+  background-color: var(--sajilo-amber);
+}
+.section-eyebrow [lang="ne"] {
+  font-size: 0.85rem;
+}
+
+/* Badges & Sector Pills */
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-badge-green);
+  color: var(--sajilo-pine);
+  border: 1px solid #C5E5C9;
+}
+
+.badge-amber {
+  background-color: var(--sajilo-amber-soft);
+  color: #8A4800;
+  border-color: #F7D4A3;
+}
+
+/* Touch-Safe & TV-Safe Buttons (Minimum 48px Height) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-row-tight {
+  margin-top: 4px;
+}
+
+.btn-row-spaced {
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #1B6B29;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background-color: #14532D;
+  background-color: var(--sajilo-pine);
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--sajilo-pine);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background-color: var(--bg-badge-green);
+  border-color: var(--sajilo-forest);
+}
+
+.btn-block-mobile {
+  width: 100%;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.inline-phone-link {
+  color: var(--sajilo-forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+.inline-phone-link:hover {
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+}
+
+/* Responsive Grid System (Works down to 320px without overflow) */
+.grid-2,
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Cards & Business Accent Bars */
+.card {
+  background-color: #FFFFFF;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-accent-bazar {
+  border-top: 4px solid var(--sajilo-green);
+}
+.card-accent-biovet {
+  border-top: 4px solid var(--sajilo-amber);
+}
+.card-accent-biotech {
+  border-top: 4px solid var(--sajilo-forest);
+}
+
+.card-hover:hover {
+  border-color: #8FC497;
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Clean Photo Showcase Frame */
+.photo-frame {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #EDF3EE;
+  border: 1px solid var(--border-light);
+}
+.photo-frame img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.photo-frame-biovet img {
+  object-position: center 20%;
+}
+
+/* Scannable Feature & Contact Lists */
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clean-list li {
+  display: block;
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+.clean-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--sajilo-forest);
+  font-weight: 800;
+}
+
+/* FAQ / Q&A Cards */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+}
+.faq-item h3 {
+  font-size: 1.03rem;
+  margin-bottom: 6px;
+  color: var(--sajilo-pine);
+}
+.faq-item p {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+.faq-item a,
+.sister-note a {
+  color: var(--sajilo-forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.faq-item a:hover,
+.sister-note a:hover {
+  color: var(--sajilo-pine);
+}
+.sister-note {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+.section-alt .sister-note {
+  background-color: var(--bg-surface);
+}
+.sister-note strong {
+  color: var(--ink-primary);
+}
+
+/* Footer Emblem Helper (White Circle on Dark Forest Background) */
+.logo-emblem-white {
+  background: #FFFFFF;
+  border-radius: 50%;
+  padding: 6px;
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BREAKPOINTS: Small Phones -> Phablets -> Tablets -> Desktops -> Smart TVs
+   ========================================================================== */
+
+/* Ultra-small / Old 320px Phones */
+@media (max-width: 359px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .card {
+    padding: 16px 14px;
+  }
+  .btn {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Phablets & Large Phones (520px+) */
+@media (min-width: 520px) {
+  .btn-block-mobile {
+    width: auto;
+  }
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Tablets (768px+) */
+@media (min-width: 768px) {
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .card {
+    padding: 26px 24px;
+  }
+}
+
+/* Laptops & Desktops (1024px+) */
+@media (min-width: 1024px) {
+  .section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Full HD & 4K Smart TVs (1800px+ | 10-Foot Living Room Readability Mode) */
+@media (min-width: 1800px) {
+  :root {
+    --container-max: 1560px;
+  }
+  html {
+    font-size: 118.75%; /* 19px base for comfortable TV viewing across a room */
+  }
+  .btn {
+    min-height: 58px;
+    padding: 14px 28px;
+  }
+  .photo-frame img {
+    height: 280px;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   SHARED UTILITY BAR, HEADER, NAVIGATION, LANG SWITCHER & FOOTER
+   ========================================================================== */
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Top Utility Info Strip */
+.utility-bar {
+  background-color: #14532D;
+  background-color: var(--sajilo-pine);
+  color: #F2F9F3;
+  font-size: 0.8125rem;
+  padding: 7px 0;
+}
+
+.utility-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.utility-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.utility-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #F2931D;
+  background-color: var(--sajilo-amber);
+  flex-shrink: 0;
+}
+
+/* Solid Header (Scrolls naturally on 2-row mobile so 100% of phone screen stays readable; sticky on 1-row desktop/TV) */
+.site-header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(20, 83, 45, 0.04);
+}
+
+.header-inner {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-primary);
+  min-width: 0;
+}
+
+.brand-logo-wrap {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--sajilo-pine);
+  letter-spacing: -0.01em;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* Segmented English | नेपाली Pill Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.lang-btn:hover {
+  color: var(--sajilo-pine);
+}
+
+.lang-btn.is-active,
+.lang-btn.is-active:hover {
+  background-color: #1B6B29;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+}
+
+/* Navigation Pills */
+.site-nav {
+  width: 100%;
+  border-top: 1px solid #EDF3EE;
+  padding-top: 8px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--ink-secondary);
+  background-color: #F4F8F4;
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--bg-badge-green);
+  color: var(--sajilo-pine);
+  border-color: #B8CEBB;
+}
+
+.nav-link.is-active {
+  background-color: #1B6B29;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+  border-color: var(--sajilo-forest);
+}
+
+/* Ultra-Small 320px Header Refinements */
+@media (max-width: 379px) {
+  .brand-tagline {
+    display: none;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-title {
+    font-size: 1.02rem;
+  }
+  .lang-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.8125rem;
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Single-Row Sleek Sticky Header on Desktops & Smart TVs (1024px+) */
+@media (min-width: 1024px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 20px;
+  }
+  .header-top-row {
+    display: contents;
+  }
+  .brand-link {
+    order: 1;
+  }
+  .site-nav {
+    order: 2;
+    width: auto;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .lang-switch {
+    order: 3;
+  }
+  .brand-logo {
+    width: 54px;
+    height: 54px;
+  }
+  .nav-link {
+    min-height: 44px;
+    padding: 8px 15px;
+    font-size: 0.92rem;
+    background-color: transparent;
+  }
+  .lang-btn {
+    min-height: 42px;
+    padding: 7px 15px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .brand-logo {
+    width: 68px;
+    height: 68px;
+  }
+  .nav-link {
+    min-height: 54px;
+    padding: 10px 20px;
+  }
+  .lang-btn {
+    min-height: 50px;
+    padding: 10px 20px;
+  }
+}
+
+/* ==========================================================================
+   DARK FOREST FOOTER (With Crisp White Circular SAJILO Emblem)
+   ========================================================================== */
+.site-footer {
+  background-color: #0E3B1F;
+  background-color: var(--sajilo-pine-deep);
+  color: #E5F2E7;
+  padding-top: 48px;
+  padding-bottom: 28px;
+  margin-top: auto;
+  border-top: 4px solid var(--sajilo-green);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.footer-brand-name {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.footer-brand-loc {
+  display: block;
+  font-size: 0.85rem;
+  color: #B9D9BF;
+}
+
+.footer-desc {
+  font-size: 0.92rem;
+  color: #D2E8D6;
+  margin-bottom: 10px;
+  max-width: 42ch;
+}
+
+.footer-hours {
+  display: inline-block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #FFE3BF;
+  background-color: rgba(242, 147, 29, 0.16);
+  border: 1px solid rgba(242, 147, 29, 0.42);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.footer-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.footer-links,
+.footer-contacts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a,
+.footer-contacts a {
+  color: #D7EDE0;
+  text-decoration: none;
+  font-size: 0.92rem;
+  display: inline-block;
+  padding: 3px 0;
+}
+
+.footer-links a:hover,
+.footer-contacts a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-contacts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+}
+
+.footer-contacts li a {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-contact-label {
+  font-size: 0.82rem;
+  color: #B4D4BA;
+}
+
+.footer-sep {
+  color: #87B591;
+  margin: 0 4px;
+}
+
+.footer-phone-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #B4D4BA;
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.35fr 1fr 1.1fr 0.95fr;
+    gap: 32px;
+  }
+}
+
+/* ==========================================================================
+   HOME HERO & 3 BUSINESS GATEWAY CARDS
+   ========================================================================== */
+
+.hero-home {
+  padding-top: 32px;
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #EFF7F0 0%, #F8FAF7 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-panel {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-panel-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E9F0EA;
+}
+
+.hero-emblem {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.hero-panel-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  line-height: 1.3;
+}
+
+.hero-panel-sub {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.hero-mini-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-mini-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background-color: #F6FAF7;
+  border: 1px solid var(--border-light);
+  text-decoration: none;
+  color: var(--ink-primary);
+  min-height: 52px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.hero-mini-link:hover {
+  background-color: var(--bg-badge-green);
+  border-color: var(--sajilo-forest);
+}
+
+.hero-mini-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hero-mini-meta strong {
+  font-size: 0.96rem;
+  color: var(--sajilo-pine);
+}
+
+.hero-mini-meta > span {
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.hero-mini-arrow {
+  font-weight: 800;
+  color: var(--sajilo-forest);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* Gateway Cards */
+.gateway-card {
+  justify-content: space-between;
+}
+
+.gateway-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gateway-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sector-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--bg-badge-green);
+  color: var(--sajilo-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sector-icon-amber {
+  background-color: var(--sajilo-amber-soft);
+  color: #8A4800;
+}
+
+.gateway-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: auto;
+  border-top: 1px solid #ECF2ED;
+}
+
+.gateway-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .hero-home {
+    padding-top: 52px;
+    padding-bottom: 58px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 36px;
+  }
+  .hero-panel {
+    padding: 26px 24px;
+  }
+}
+
+/* ==========================================================================
+   AT-A-GLANCE GROUP MATRIX, QUALITY PILLARS & DIRECT ROUTING BANNER
+   ========================================================================== */
+
+.glance-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.glance-header {
+  display: none;
+}
+
+.glance-row {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-left: 5px solid var(--sajilo-green);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.glance-row-biovet {
+  border-left-color: var(--sajilo-amber);
+}
+
+.glance-row-biotech {
+  border-left-color: var(--sajilo-forest);
+}
+
+.glance-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.glance-cell-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.glance-biz-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.glance-biz-name:hover {
+  text-decoration: underline;
+}
+
+.glance-biz-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.glance-text {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.glance-hours-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  background-color: var(--bg-badge-green);
+  border: 1px solid #C5E5C9;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.glance-contact-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.glance-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: var(--sajilo-forest);
+  text-decoration: none;
+  padding: 3px 0;
+}
+
+.glance-phone-link:hover {
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+}
+
+.glance-phone-sub {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+
+.glance-phone-sub:hover {
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+}
+
+.glance-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 2px 0;
+}
+
+.glance-page-link:hover {
+  color: var(--sajilo-forest);
+}
+
+@media (min-width: 960px) {
+  .glance-matrix {
+    gap: 0;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .glance-header {
+    display: grid;
+    grid-template-columns: 1.12fr 1.54fr 1.24fr 1.18fr 1.16fr;
+    gap: 16px;
+    padding: 15px 22px;
+    background-color: #14532D;
+    background-color: var(--sajilo-pine);
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 700;
+    align-items: center;
+  }
+
+  .glance-row {
+    display: grid;
+    grid-template-columns: 1.12fr 1.54fr 1.24fr 1.18fr 1.16fr;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 0;
+    border-left: 5px solid var(--sajilo-green);
+    border-bottom: 1px solid var(--border-light);
+    border-radius: 0;
+    box-shadow: none;
+    align-items: center;
+    transition: background-color 0.12s ease;
+  }
+
+  .glance-hours-pill {
+    white-space: nowrap;
+  }
+
+  .glance-row-biovet {
+    border-left-color: var(--sajilo-amber);
+  }
+
+  .glance-row-biotech {
+    border-left-color: var(--sajilo-forest);
+  }
+
+  .glance-row:last-child {
+    border-bottom: 0;
+  }
+
+  .glance-row:hover {
+    background-color: #F7FBF8;
+  }
+
+  .glance-cell-label {
+    display: none;
+  }
+}
+
+/* Koshi Roots & Shared Quality Pillar Cards */
+.pillar-card {
+  gap: 10px;
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--bg-badge-green);
+  color: var(--sajilo-forest);
+  border: 1px solid #C5E5C9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillar-icon-amber {
+  background-color: var(--sajilo-amber-soft);
+  color: #8A4800;
+  border-color: #F7D4A3;
+}
+
+/* Direct Call & Directory Routing Banner */
+.routing-banner {
+  margin-top: 28px;
+  background-color: #14532D;
+  background-image: linear-gradient(135deg, #14532D 0%, #1B6B29 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 24px 18px;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid #237A35;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.routing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.routing-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FFE6C4;
+  background-color: rgba(242, 147, 29, 0.2);
+  border: 1px solid rgba(242, 147, 29, 0.5);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+}
+
+.routing-copy h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.routing-copy p {
+  color: #DCF0DF;
+  font-size: 0.95rem;
+  max-width: 58ch;
+}
+
+.routing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-on-dark-white {
+  background-color: #FFFFFF;
+  color: #14532D;
+  border-color: #FFFFFF;
+}
+
+.btn-on-dark-white:hover {
+  background-color: #EAF7EC;
+  border-color: #EAF7EC;
+}
+
+.btn-on-dark-amber {
+  background-color: #FFF5E6;
+  color: #703800;
+  border-color: #F2931D;
+}
+
+.btn-on-dark-amber:hover {
+  background-color: #FFE7C2;
+}
+
+.btn-on-dark-outline {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-on-dark-outline:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .routing-banner {
+    padding: 30px 28px;
+  }
+  .routing-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1080px) {
+  .routing-banner {
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 32px;
+    padding: 32px 34px;
+  }
+  .routing-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    max-width: 410px;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1800px) {
+  .routing-actions {
+    max-width: 500px;
+  }
+}
+
+/* ==========================================================================
+   SUBPAGE HERO, BREADCRUMBS, DEPARTMENT CARDS & PHOTO GALLERY
+   ========================================================================== */
+
+.breadcrumb {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--sajilo-forest);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: #8CA691;
+}
+
+.hero-subpage {
+  padding-top: 24px;
+  padding-bottom: 38px;
+  background: linear-gradient(180deg, #EFF7F0 0%, #F8FAF7 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.subpage-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  box-shadow: 0 1px 3px rgba(20, 83, 45, 0.04);
+}
+
+.chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sajilo-green);
+  flex-shrink: 0;
+}
+
+.hero-visual-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.hero-visual-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #EDF3EE;
+  border: 1px solid var(--border-light);
+}
+
+.hero-visual-frame img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.hero-visual-caption {
+  padding: 10px 6px 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+}
+
+.hero-visual-caption span.caption-sub {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Department Cards */
+.dept-card {
+  gap: 10px;
+}
+
+.dept-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Curated Store Photo Gallery */
+.gallery-card {
+  padding: 12px;
+  gap: 10px;
+}
+
+.gallery-frame {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #EDF3EE;
+  border: 1px solid var(--border-light);
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.img-pos-upper {
+  object-position: center 28%;
+}
+
+.img-pos-lower {
+  object-position: center 90%;
+}
+
+.gallery-caption {
+  padding: 2px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gallery-caption strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.gallery-caption p {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 768px) {
+  .hero-visual-frame img {
+    height: 310px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-subpage {
+    padding-top: 34px;
+    padding-bottom: 50px;
+  }
+  .subpage-hero-grid {
+    grid-template-columns: 1.14fr 0.96fr;
+    gap: 34px;
+  }
+  .hero-visual-frame img {
+    height: 330px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero-visual-frame img {
+    height: 410px;
+  }
+  .gallery-frame img {
+    height: 295px;
+  }
+}
+
+/* ==========================================================================
+   LOCATION, DIRECTIONS & DIRECT CONTACT HUB
+   ========================================================================== */
+
+.location-hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.contact-hub-card {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.contact-detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ECF2ED;
+}
+
+.contact-detail-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-badge-green);
+  color: var(--sajilo-forest);
+  border: 1px solid #C5E5C9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-detail-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.contact-detail-value {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  overflow-wrap: break-word;
+}
+
+.contact-detail-value a {
+  color: var(--sajilo-forest);
+  text-decoration: none;
+}
+
+.contact-detail-value a:hover {
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+}
+
+.contact-detail-sub {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.contact-sub-spaced {
+  margin-top: 4px;
+}
+
+/* Cartographic Landmark & Google Maps Card */
+.map-visual-card {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.map-graphic-box {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid #C5DEC9;
+  background: linear-gradient(180deg, #F1F8F2 0%, #E5F1E8 100%);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.map-road-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.36;
+}
+
+.map-pin-badge {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #1B6B29;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.22), 0 0 0 6px rgba(255, 255, 255, 0.85);
+}
+
+.map-place-title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  line-height: 1.3;
+}
+
+.map-place-address {
+  position: relative;
+  z-index: 1;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  max-width: 40ch;
+}
+
+.landmark-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  background-color: #FFFFFF;
+  border: 1px solid #BBD8BF;
+  border-radius: var(--radius-pill);
+  padding: 5px 13px;
+}
+
+.map-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-card-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .location-hub-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px;
+  }
+  .map-graphic-box {
+    padding: 32px 24px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   SAJILO BIO VET | IMPORTER HERO, PRODUCT SHEETS & COW MAT SHOWCASE
+   ========================================================================== */
+
+.hero-subpage-biovet {
+  background: linear-gradient(180deg, #FDF8EE 0%, #F8FAF7 100%);
+}
+
+.chip-dot-amber {
+  background-color: #D97706;
+}
+
+.hero-biovet-frame {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #EAF3EC;
+  border: 1px solid var(--border-light);
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .hero-subpage-biovet .hero-visual-card {
+    max-width: 600px;
+  }
+}
+
+.hero-biovet-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+/* Cow Mat Feature Grid & Technical Illustration */
+.cowmat-feature-card {
+  padding: 20px;
+}
+
+.cowmat-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.cowmat-diagram-panel {
+  background: linear-gradient(180deg, #F4F9F5 0%, #EAF3EC 100%);
+  border: 1px solid #CBE0CE;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cowmat-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.cowmat-legend-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cowmat-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  background-color: #FFFFFF;
+  border: 1px solid #BFD8C3;
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+}
+
+.cowmat-legend-num {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cowmat-legend-num-amber {
+  background-color: #D97706;
+}
+
+.cowmat-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.benefit-check-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.benefit-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #F8FAF7;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.benefit-check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #E7F5E9;
+  color: var(--sajilo-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.benefit-check-text {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.benefit-check-text strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .benefit-check-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cowmat-feature-card {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .cowmat-feature-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 32px;
+  }
+}
+
+/* Sajilo Bio Vet Contact & Map Accent Helpers */
+.contact-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact-icon-amber {
+  background-color: var(--sajilo-amber-soft);
+  color: #8A4800;
+  border-color: #F7D4A3;
+}
+
+.map-pin-badge-amber {
+  background-color: #C26800;
+  box-shadow: 0 4px 14px rgba(194, 104, 0, 0.24), 0 0 0 6px rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   BIRAT BIO-TECH | SAJILO MAL 25KG SHOWCASE & FACILITY GALLERY
+   ========================================================================== */
+
+.hero-subpage-biotech {
+  background: linear-gradient(180deg, #EAF6EC 0%, #F8FAF7 100%);
+}
+
+.hero-biotech-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #EAF3EC;
+  border: 1px solid var(--border-light);
+}
+
+.hero-biotech-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-biotech-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .hero-subpage-biotech .hero-visual-card {
+    max-width: 600px;
+  }
+}
+
+/* Uncropped 25 Kg Sajilo Mal Flagship Showcase */
+.sajilo-mal-showcase-card {
+  padding: 20px;
+}
+
+.sajilo-mal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.sack-visual-panel {
+  background: linear-gradient(180deg, #F3F9F4 0%, #E6F2E8 100%);
+  border: 1px solid #C6DFC9;
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sack-img-wrap {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid #D3E5D6;
+  box-shadow: 0 10px 24px rgba(20, 83, 45, 0.12);
+}
+
+.sack-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sack-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.motto-quote {
+  background-color: #F4FAF5;
+  border: 1px solid #CBE3CE;
+  border-left: 4px solid var(--sajilo-forest);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  line-height: 1.5;
+}
+
+/* Facility Gallery Focal Helpers */
+.gallery-subgrid-top {
+  margin-bottom: 20px;
+}
+
+.img-pos-warehouse {
+  object-position: center 45%;
+}
+
+.img-pos-truck {
+  object-position: center 10%;
+}
+
+@media (min-width: 700px) {
+  .sajilo-mal-showcase-card {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 880px) {
+  .sajilo-mal-grid {
+    grid-template-columns: 0.38fr 0.62fr;
+    gap: 32px;
+  }
+  .sack-img-wrap {
+    max-width: 285px;
+  }
+}
+
+/* Multi-Phone Chips & Pack Lineup Cards */
+.pack-lineup-wrap {
+  margin-top: 24px;
+}
+
+.pack-lineup-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  margin-bottom: 14px;
+}
+
+.pack-option-card {
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.pack-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pack-weight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  background-color: #EAF6EC;
+  border: 1px solid #B9DEC0;
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  line-height: 1.35;
+}
+
+.pack-weight-badge-amber {
+  color: #703800;
+  background-color: #FFF5E6;
+  border-color: #F2CE95;
+}
+
+.contact-phone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.contact-phone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 48px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sajilo-pine) !important;
+  background-color: #F2F9F3;
+  border: 1px solid #C2DEC6;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.contact-phone-chip:hover {
+  background-color: #E3F3E6;
+  border-color: var(--sajilo-forest);
+}
+
+/* ==========================================================================
+   UNIFIED GROUP CONTACT & LOCATIONS DIRECTORY (/contact/)
+   ========================================================================== */
+
+.hero-subpage-contact {
+  background: linear-gradient(180deg, #ECF6EE 0%, #F8FAF7 100%);
+}
+
+.contact-hero-head {
+  max-width: 780px;
+}
+
+.contact-hero-head h1 {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.quick-dial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.quick-dial-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--sajilo-green);
+  border-radius: var(--radius-md);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.quick-dial-card-amber {
+  border-top-color: var(--sajilo-amber);
+}
+
+.quick-dial-card-forest {
+  border-top-color: var(--sajilo-forest);
+}
+
+.quick-dial-need {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sajilo-pine);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.quick-dial-need-amber {
+  color: #8A4800;
+}
+
+.quick-dial-title {
+  font-size: 1.14rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.quick-dial-sub {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+.quick-dial-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-dial-actions .btn {
+  width: 100%;
+}
+
+/* 3-Column Complete Business Contact Directory Cards */
+.directory-card {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.directory-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.directory-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ECF2ED;
+}
+
+.directory-card-header h3 {
+  font-size: 1.24rem;
+  line-height: 1.3;
+}
+
+.directory-scope {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+}
+
+.directory-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.directory-card-actions .btn {
+  width: 100%;
+}
+
+/* 3-Column Compact Verified GPS Cards */
+.map-directory-card {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.map-graphic-box-compact {
+  padding: 22px 14px;
+  gap: 8px;
+}
+
+.map-graphic-box-compact .landmark-pill {
+  font-size: 0.75rem;
+  padding: 4px 11px;
+}
+
+/* Official Emails & Facebook Directory List */
+.channel-card {
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+.channel-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.channel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background-color: #F8FAF7;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.channel-row-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.channel-row-link {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--sajilo-forest);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.channel-row-link:hover {
+  color: var(--sajilo-pine);
+  text-decoration: underline;
+}
+
+.channel-row-note {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 880px) {
+  .quick-dial-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* ==========================================================================
+   SMART BILINGUAL 404 DIRECTORY & ROUTE RECOVERY
+   ========================================================================== */
+
+.hero-404 {
+  padding-top: clamp(28px, 4.5vw, 52px);
+  padding-bottom: clamp(28px, 4.5vw, 48px);
+}
+
+.hero-404 .lead {
+  margin-top: 12px;
+}
+
+.error-shell {
+  max-width: 840px;
+}
+
+.error-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.error-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--sajilo-amber-soft);
+  border: 1px solid #F3C88B;
+  color: #7C3F00;
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  line-height: 1.48;
+}
+
+.missing-path-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.missing-path-pill[hidden],
+.smart-hint-box[hidden] {
+  display: none !important;
+}
+
+.missing-path-pill code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sajilo-pine);
+  overflow-wrap: anywhere;
+}
+
+.smart-hint-wrap {
+  margin-top: 18px;
+  margin-bottom: 6px;
+}
+
+.smart-hint-box {
+  background-color: #FFFFFF;
+  border: 2px solid var(--sajilo-green);
+  border-left-width: 6px;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.smart-hint-box-amber {
+  border-color: var(--sajilo-amber);
+}
+
+.smart-hint-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sajilo-forest);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.smart-hint-box-amber .smart-hint-kicker {
+  color: #8A4800;
+}
+
+.smart-hint-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.smart-hint-body p {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 0.96rem;
+}
+
+@media (min-width: 680px) {
+  .smart-hint-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .smart-hint-body .btn {
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   WHATSAPP CTA, SEMANTIC GEO SPEC TABLES & COMPLIANCE NOTES (v2)
+   ========================================================================== */
+.btn-whatsapp {
+  background-color: #EEFBF3;
+  color: #0F5C2E;
+  border-color: #74C693;
+}
+.btn-whatsapp:hover {
+  background-color: #DCF5E6;
+  border-color: #14532D;
+  color: #0B4421;
+}
+
+.geo-table-card {
+  margin-top: 22px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.geo-table-card h3 {
+  font-size: 1.08rem;
+  color: var(--sajilo-pine);
+  margin-bottom: 6px;
+}
+
+.geo-table-card > p {
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+
+.geo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.geo-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.geo-table th,
+.geo-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.geo-table thead th {
+  background-color: var(--bg-subtle);
+  color: var(--sajilo-pine);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.geo-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.geo-table tbody td strong {
+  color: var(--ink-primary);
+}
+
+.inquiry-strip {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--sajilo-forest);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.inquiry-strip-amber {
+  border-left-color: var(--sajilo-amber);
+}
+
+.inquiry-strip strong {
+  color: var(--ink-primary);
+}
+
+.age-compliance-note {
+  margin-top: 6px;
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+}
+
+@media (min-width: 768px) {
+  .geo-table-card {
+    padding: 24px;
+  }
+}
+
+/* ==========================================================================
+   PHASE 5: COMPACT STICKY MOBILE HEADER, >=48PX TAP TARGETS, MOBILE ACTION DOCK,
+   WIDE GALLERY LEAD, KOSHI CORRIDOR SCHEMATIC & NATIVE <DIALOG> LIGHTBOX
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 5.1 Balanced 5-Photo Sajilo Bazar Gallery Lead (2+1 Desktop / 2+2+1 Tablet) */
+@media (min-width: 768px) {
+  .gallery-card-wide {
+    grid-column: span 2;
+  }
+  .gallery-card-wide .gallery-frame img {
+    height: 270px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .gallery-card-wide .gallery-frame img {
+    height: 330px;
+  }
+}
+
+/* 5.3 Compact Sticky Mobile Header & Single-Row Scrollable Nav (< 768px) */
+@media (max-width: 767px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+  .header-inner {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    gap: 6px;
+  }
+  .brand-tagline {
+    display: none;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-title {
+    font-size: 1.03rem;
+  }
+  .lang-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+  }
+  .site-nav {
+    padding-top: 5px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-list {
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: max-content;
+    min-width: 100%;
+  }
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    font-size: 0.835rem;
+  }
+}
+
+/* 5.3 Prevent Desktop Nepali Header Wrapping at 1024px–1220px */
+@media (min-width: 1024px) {
+  .nav-list {
+    flex-wrap: nowrap;
+  }
+  .nav-link {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1220px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+  .brand-title {
+    font-size: 1.04rem;
+    white-space: nowrap;
+  }
+  .brand-tagline {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 245px;
+  }
+  .nav-list {
+    gap: 3px;
+  }
+  .nav-link {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+  }
+  .lang-btn {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+  }
+}
+
+/* 5.3 WCAG >= 48px Touch Targets on Phone, WhatsApp, Email & Directory Links */
+.footer-links,
+.footer-contacts {
+  gap: 4px;
+}
+
+.footer-links a,
+.footer-contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 4px;
+}
+
+.footer-phone-row {
+  gap: 4px;
+}
+
+.glance-phone-link,
+.glance-phone-sub,
+.glance-page-link,
+.contact-detail-value a,
+.channel-row-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 2px;
+}
+
+/* 5.3 Mobile Sticky Bottom Action Bar (Call / WhatsApp / Directions on < 768px) */
+.mobile-action-dock {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .has-mobile-dock .site-footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-action-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 260;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -4px 16px rgba(20, 83, 45, 0.12);
+  }
+  .dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+  }
+  .dock-btn-call {
+    background-color: var(--sajilo-forest);
+    color: #FFFFFF;
+  }
+  .dock-btn-call:hover {
+    background-color: var(--sajilo-pine);
+  }
+  .dock-btn-wa {
+    background-color: #EEFBF3;
+    color: #0F5C2E;
+    border-color: #6AC18B;
+  }
+  .dock-btn-dir {
+    background-color: #F4F8F4;
+    color: var(--sajilo-pine);
+    border-color: var(--border-strong);
+  }
+}
+
+/* 5.4 Koshi Highway & Morang Route Schematic Card (/contact/) */
+.corridor-schematic-card {
+  margin-bottom: 22px;
+  border-top: 4px solid var(--sajilo-forest);
+  gap: 16px;
+}
+
+.corridor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.corridor-title {
+  font-size: 1.16rem;
+  color: var(--sajilo-pine);
+  margin-bottom: 4px;
+}
+
+.corridor-sub {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+.corridor-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #CBE0CF;
+}
+
+.corridor-stops {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.corridor-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  background-color: #F8FAF7;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.corridor-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--sajilo-forest);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.corridor-stop-amber .corridor-step-badge {
+  background-color: #D97706;
+}
+
+.corridor-stop-bazar .corridor-step-badge {
+  background-color: var(--sajilo-green);
+}
+
+.corridor-stop-biotech .corridor-step-badge {
+  background-color: var(--sajilo-pine);
+}
+
+.corridor-stop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.corridor-stop-body strong {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.corridor-stop-body p {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+.corridor-stop-body a {
+  color: var(--sajilo-forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 880px) {
+  .corridor-stops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* 5.4 Accessible Native <dialog> Tap-to-Zoom Photo Lightbox */
+[data-lightbox] {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: rgba(16, 36, 21, 0.76);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+[data-lightbox]:hover .zoom-badge,
+[data-lightbox]:focus-visible .zoom-badge {
+  background-color: var(--sajilo-forest);
+  transform: scale(1.06);
+}
+
+.photo-lightbox {
+  margin: auto;
+  width: min(94vw, 980px);
+  max-height: 92vh;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 0;
+  background-color: #102015;
+  color: #F4FAF5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.photo-lightbox:not([open]) {
+  display: none;
+}
+
+.photo-lightbox::backdrop {
+  background-color: rgba(10, 22, 14, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 18px;
+  max-height: 92vh;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #BEE0C5;
+  letter-spacing: 0.03em;
+}
+
+.lightbox-close {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(72vh, 760px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+}
+
+.lightbox-caption {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #E5F3E8;
+  text-align: center;
+  max-width: 70ch;
+}
+
+/* ==========================================================================
+   PRINT DIRECTORY STYLESHEET (Clean Black-on-White Business Sheet on Ctrl+P)
+   ========================================================================== */
+@media print {
+  .utility-bar,
+  .site-nav,
+  .lang-switch,
+  .skip-link,
+  .btn-row,
+  .gateway-actions,
+  .routing-actions,
+  .map-card-actions,
+  .quick-dial-actions,
+  .directory-card-actions,
+  .mobile-action-dock,
+  .photo-lightbox,
+  .zoom-badge {
+    display: none !important;
+  }
+  body,
+  .section-alt,
+  .hero-home,
+  .hero-subpage {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header {
+    position: static !important;
+    box-shadow: none !important;
+  }
+  .card,
+  .faq-item,
+  .glance-row,
+  .routing-banner,
+  .site-footer {
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #CCCCCC !important;
+    break-inside: avoid;
+  }
+  .routing-copy h3,
+  .routing-copy p,
+  .footer-brand-name,
+  .footer-brand-loc,
+  .footer-heading,
+  .footer-desc,
+  .footer-contact-label,
+  .footer-sep,
+  .footer-bottom p,
+  .footer-links a,
+  .footer-contacts a {
+    color: #000000 !important;
+  }
+  .routing-badge,
+  .footer-hours {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #888888 !important;
+  }
+}
